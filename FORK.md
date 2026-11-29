@@ -81,5 +81,7 @@ npm publish --access public
 
 ## 许可与归属
 
-上游为 MIT。本仓库同样以 MIT 发布，`LICENSE` 与版权声明保持上游原文，
-本分支的改动同样以 MIT 释出。
+上游为 MIT，fork 必须保留其版权声明。
+
+- `LICENSE` —— 本分支自身的 MIT 许可（Copyright (c) 2026 Yifu）
+- `LICENSES/Tencent-WeKnora-LICENSE.txt` —— 上游 Tencent 的 MIT 许可原文，**不要删除**
