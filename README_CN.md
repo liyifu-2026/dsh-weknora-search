@@ -1,10 +1,10 @@
 > **本仓库是自维护分支。** 上游为 [`Tencent/WeKnora` → `packages/dsh-weknora`](https://github.com/Tencent/WeKnora/tree/main/packages/dsh-weknora)（npm：`@wxg-prc-cpg/dsh-weknora`）。只是"查知识库"的话，请直接用上游包。本分支改了什么、怎么同步上游，见 [FORK.md](./FORK.md)。
 
-# @wxg-prc-cpg/dsh-weknora
+# dsh-weknora-search
 
 [English](./README.md) | 简体中文
 
-[npm](https://www.npmjs.com/package/@wxg-prc-cpg/dsh-weknora)
+[npm](https://www.npmjs.com/package/dsh-weknora-search)
 
 一个 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（`dsh`）插件，让 harness 里的 Agent 直接用上
 [WeKnora](https://github.com/Tencent/WeKnora) 知识库：混合检索、按文档通读、以及 WeKnora 自己带引用的成稿答案。
@@ -16,10 +16,10 @@ dsh 本身没有任何检索、向量或知识库能力——它的 `grep`、`gl
 
 ```sh
 # 从 npm 安装（推荐：装到的是构建产物，用户无需授权执行构建脚本）
-dsh plugin --profile web add @wxg-prc-cpg/dsh-weknora
+dsh plugin --profile web add dsh-weknora-search
 
 # 或者从本仓库的检出目录安装
-dsh plugin --profile web add ./packages/dsh-weknora
+dsh plugin --profile web add .
 ```
 
 然后把它指向你的部署。插件自带的配置层会读环境变量，所以最快的起步方式是：
@@ -63,10 +63,10 @@ patch 是整块替换该行的 `config`，所以要保留的字段需要一并�
 ```yaml
 - insert:
     - id: weknora-internal
-      name: "@wxg-prc-cpg/dsh-weknora"
+      name: dsh-weknora-search
       config: { baseUrl: https://kb.internal.example.com, toolPrefix: internal_kb }
     - id: weknora-public
-      name: "@wxg-prc-cpg/dsh-weknora"
+      name: dsh-weknora-search
       config: { baseUrl: https://kb.public.example.com, toolPrefix: public_kb }
 ```
 

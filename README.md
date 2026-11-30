@@ -1,10 +1,10 @@
 > **This is a maintained fork.** Upstream is [`Tencent/WeKnora` → `packages/dsh-weknora`](https://github.com/Tencent/WeKnora/tree/main/packages/dsh-weknora) (npm: `@wxg-prc-cpg/dsh-weknora`). If you only need "query my knowledge base", prefer the upstream package. What diverges here and how to sync: [FORK.md](./FORK.md).
 
-# @wxg-prc-cpg/dsh-weknora
+# dsh-weknora-search
 
 English | [简体中文](./README_CN.md)
 
-[npm](https://www.npmjs.com/package/@wxg-prc-cpg/dsh-weknora)
+[npm](https://www.npmjs.com/package/dsh-weknora-search)
 
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) plugin that gives the harness agent
 first-class access to a [WeKnora](https://github.com/Tencent/WeKnora) knowledge base: hybrid retrieval, full document
@@ -17,10 +17,10 @@ workspace, and `web_search` reads the internet. This plugin fills that gap with 
 
 ```sh
 # from npm (recommended: installs prebuilt code, no build permission needed)
-dsh plugin --profile web add @wxg-prc-cpg/dsh-weknora
+dsh plugin --profile web add dsh-weknora-search
 
 # or from a checkout of this repository
-dsh plugin --profile web add ./packages/dsh-weknora
+dsh plugin --profile web add .
 ```
 
 Then point it at your deployment. The shipped configuration layer reads environment variables, so the quickest start is:
@@ -65,10 +65,10 @@ Mounting two deployments is two rows with two prefixes:
 ```yaml
 - insert:
     - id: weknora-internal
-      name: "@wxg-prc-cpg/dsh-weknora"
+      name: dsh-weknora-search
       config: { baseUrl: https://kb.internal.example.com, toolPrefix: internal_kb }
     - id: weknora-public
-      name: "@wxg-prc-cpg/dsh-weknora"
+      name: dsh-weknora-search
       config: { baseUrl: https://kb.public.example.com, toolPrefix: public_kb }
 ```
 

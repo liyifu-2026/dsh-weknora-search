@@ -29,8 +29,10 @@ README 顶部加了分支说明。**代码本身未改动。**
 
 | 文件 | 差异 | 原因 |
 |---|---|---|
-| `package.json` | 包名 `dsh-weknora-plus`，作者/仓库指向本分支 | fork 身份 |
-| `README*.md` | 顶部加分支提示 | 避免读者误以为这是官方包 |
+| `package.json` | 包名 `dsh-weknora-search`，作者/仓库指向本分支 | fork 身份 |
+| `cordis.patch.yml` | 插件包名 `name` 改为 `dsh-weknora-search` | 使 dsh 加载本包而非上游包 |
+| `test/e2e/run-in-dsh.mjs` | E2E 断言中的包名改为 `dsh-weknora-search` | 与 `package.json` / `cordis.patch.yml` 一致 |
+| `README*.md` | 顶部加分支提示，安装与配置示例中的包名指向 `dsh-weknora-search` | 避免读者误以为是官方包或复制错包名 |
 
 <!-- 新差异加在这里 -->
 
@@ -63,7 +65,7 @@ API Key **留在 profile 的 patch 层**（`$DSH_HOME/profiles/<name>/cordis.pat
 ```yaml
 # 部署方自己维护，不进版本库
 - id: weknora
-  name: dsh-weknora-plus
+  name: dsh-weknora-search
   config:
     baseUrl: http://<your-host>/api/v1
     apiKey: !!js process.env.WEKNORA_API_KEY
@@ -71,7 +73,7 @@ API Key **留在 profile 的 patch 层**（`$DSH_HOME/profiles/<name>/cordis.pat
 
 ## 发布
 
-npm 上 `dsh-weknora-plus` 这个包名目前空着。
+发布前请先确认 npm 上 `dsh-weknora-search` 包名未被占用（若已占用可改用带 scope 的包名）。
 
 ```bash
 npm login                 # 或配 NPM_TOKEN 走 CI

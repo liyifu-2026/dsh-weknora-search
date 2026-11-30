@@ -1,5 +1,5 @@
 {
-  "name": "dsh-weknora-plus",
+  "name": "dsh-weknora-search",
   "version": "0.1.0",
   "publishConfig": {
     "access": "public"
@@ -21,13 +21,13 @@
   "contributors": [
     "WeKnora (Tencent, upstream author)"
   ],
-  "homepage": "https://github.com/liyifu-2026/dsh-weknora-plus",
+  "homepage": "https://github.com/liyifu-2026/dsh-weknora-search",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/liyifu-2026/dsh-weknora-plus.git"
+    "url": "git+https://github.com/liyifu-2026/dsh-weknora-search.git"
   },
   "bugs": {
-    "url": "https://github.com/liyifu-2026/dsh-weknora-plus/issues"
+    "url": "https://github.com/liyifu-2026/dsh-weknora-search/issues"
   },
   "type": "module",
   "main": "./dist/index.js",
